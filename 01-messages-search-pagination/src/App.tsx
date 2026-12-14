@@ -6,7 +6,7 @@ export default function App() {
   const [query, setQuery] = useState("");
 
   useEffect(() => {
-    getMessages(query).then((nextMessages) => {
+    getMessages().then((nextMessages) => {
       setMessages(nextMessages);
     });
   }, []);
