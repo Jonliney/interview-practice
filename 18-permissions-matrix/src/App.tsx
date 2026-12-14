@@ -8,7 +8,9 @@ const modules = {
 
 type ModuleName = keyof typeof modules;
 type ActionName = (typeof modules)[ModuleName][number];
-type PermissionKey = `${ModuleName}.${ActionName}`;
+type PermissionKey = {
+  [Name in ModuleName]: `${Name}.${(typeof modules)[Name][number]}`;
+}[ModuleName];
 
 const initialPermissions: Record<PermissionKey, boolean> = {
   "users.read": true,

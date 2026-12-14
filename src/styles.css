@@ -86,7 +86,7 @@ table {
 .task-title {
   margin: 0;
   font-size: clamp(2rem, 4vw, 3.7rem);
-  line-height: 0.95;
+  line-height: 1.05;
 }
 
 .hero-copy,
@@ -99,12 +99,42 @@ table {
 .tasks-grid {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.catalog-filters > div {
+  display: grid;
+  gap: 4px;
+}
+
+.catalog-filters select {
+  padding: 8px 12px;
+  color: inherit;
+  background: #182234;
+  border: 1px solid #6b7280;
+}
+
+.catalog-filters p {
+  margin: 0 0 8px auto;
+  color: rgba(231, 229, 228, 0.82);
 }
 
 .task-card {
   display: grid;
+  grid-template-rows: auto auto 1fr auto;
   gap: 10px;
+  min-height: 100%;
   padding: 18px;
   border-radius: 18px;
   text-decoration: none;
@@ -112,6 +142,11 @@ table {
     transform 160ms ease,
     border-color 160ms ease,
     background 160ms ease;
+}
+
+.task-card h2,
+.task-card p {
+  margin: 0;
 }
 
 .task-card:hover,
@@ -172,9 +207,44 @@ table {
 
 .app-frame {
   color: #111827;
+  color-scheme: light;
   background: #f8fafc;
   border-radius: 18px;
   padding: 20px;
+}
+
+.run-instructions h2 {
+  margin: 0;
+}
+
+.run-instructions pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 12px 16px;
+  border: 1px solid #6b7280;
+  border-radius: 10px;
+}
+
+.run-instructions p code {
+  overflow-wrap: anywhere;
+}
+
+.app-frame .price-grid {
+  overflow-x: auto;
+}
+
+.app-frame .price-grid input {
+  width: 6rem;
+}
+
+.app-frame dialog {
+  width: min(28rem, calc(100% - 32px));
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+}
+
+.app-frame dialog::backdrop {
+  background: rgba(15, 23, 42, 0.65);
 }
 
 .app-frame main {

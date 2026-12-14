@@ -1,2 +1,6 @@
 node_modules
 dist
+next-app/.next
+next-app/out
+next-app/next-env.d.ts
+*.tsbuildinfo
